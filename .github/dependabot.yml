@@ -20,6 +20,14 @@ updates:
         versions: [">=3.0.0"]
       - dependency-name: "Nerdbank.GitVersioning"
         versions: [">=3.10.0"]
+      - dependency-name: "Microsoft.Extensions.*"
+        versions: [">=11.0.0"]
+      - dependency-name: "Microsoft.Bcl.Cryptography"
+        versions: [">=11.0.0"]
+      - dependency-name: "System.Security.Cryptography.Xml"
+        versions: [">=11.0.0"]
+      - dependency-name: "System.Text.Json"
+        versions: [">=11.0.0"]
 
   - package-ecosystem: "terraform"
     assignees: ["frasermolyneux"]

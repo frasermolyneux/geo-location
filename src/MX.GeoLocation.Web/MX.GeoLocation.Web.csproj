@@ -61,7 +61,7 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.14" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.14" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.14" />
-    <PackageReference Include="MX.Api.Web.Extensions" Version="2.3.101" />
+    <PackageReference Include="MX.Api.Web.Extensions" Version="2.3.104" />
     <PackageReference Include="MX.Observability.ApplicationInsights.AspNetCore" Version="1.1.50" />
   </ItemGroup>
 
