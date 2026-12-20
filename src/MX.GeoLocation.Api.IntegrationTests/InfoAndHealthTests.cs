@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 
 using Newtonsoft.Json;
 
@@ -64,5 +65,19 @@ public class InfoAndHealthTests : IClassFixture<CustomWebApplicationFactory>, IA
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("v1.0")]
+    [InlineData("v1.1")]
+    public async Task GetOpenApiDocument_UsesApiManagementSupportedVersion(string documentName)
+    {
+        var response = await _client.GetAsync($"/openapi/{documentName}.json");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var version = document.RootElement.GetProperty("openapi").GetString();
+        Assert.StartsWith("3.0.", version);
     }
 }
