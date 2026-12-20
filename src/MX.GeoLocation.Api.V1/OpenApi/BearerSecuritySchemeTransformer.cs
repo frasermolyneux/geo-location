@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace MX.GeoLocation.LookupWebApi.OpenApi;
 
@@ -15,7 +15,7 @@ public class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvider authe
 
         if (authenticationSchemes.Any(authScheme => authScheme.Name == "Bearer"))
         {
-            var requirements = new Dictionary<string, OpenApiSecurityScheme>
+            var requirements = new Dictionary<string, IOpenApiSecurityScheme>
             {
                 ["Bearer"] = new OpenApiSecurityScheme
                 {
@@ -29,18 +29,12 @@ public class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvider authe
             document.Components ??= new OpenApiComponents();
             document.Components.SecuritySchemes = requirements;
 
-            foreach (var operation in document.Paths.Values.SelectMany(path => path.Operations))
+            foreach (var operation in document.Paths.Values.SelectMany(path => path.Operations?.Values.AsEnumerable() ?? Enumerable.Empty<OpenApiOperation>()))
             {
-                operation.Value.Security.Add(new OpenApiSecurityRequirement
+                operation.Security ??= [];
+                operation.Security.Add(new OpenApiSecurityRequirement
                 {
-                    [new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Id = "Bearer",
-                            Type = ReferenceType.SecurityScheme
-                        }
-                    }] = Array.Empty<string>()
+                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
                 });
             }
         }

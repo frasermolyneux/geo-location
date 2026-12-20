@@ -73,12 +73,14 @@ builder.Services.AddApiVersioning(options =>
 // Configure OpenAPI
 builder.Services.AddOpenApi("v1.0", options =>
 {
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
     options.AddDocumentTransformer<StripVersionPrefixTransformer>();
 });
 
 builder.Services.AddOpenApi("v1.1", options =>
 {
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
     options.AddDocumentTransformer<StripVersionPrefixTransformer>();
 });
@@ -151,6 +153,3 @@ app.MapControllers();
 app.MapGet("/", () => Results.Ok()).ExcludeFromDescription();
 
 app.Run();
-
-// Make Program accessible for WebApplicationFactory in integration tests
-public partial class Program { }

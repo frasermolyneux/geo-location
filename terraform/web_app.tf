@@ -24,7 +24,7 @@ resource "azurerm_linux_web_app" "web" {
 
   site_config {
     application_stack {
-      dotnet_version = "9.0"
+      dotnet_version = "11.0"
     }
 
     always_on                         = true

@@ -1,6 +1,6 @@
 # geo-location
 
-.NET 9 GeoLocation service with an Entra-protected API, MVC web application, published API client packages, integration tests, and Azure infrastructure in Terraform.
+.NET 11 GeoLocation service with an Entra-protected API, MVC web application, published API client packages targeting .NET 10 and .NET 11, integration tests, and Azure infrastructure in Terraform.
 
 ## Locations
 

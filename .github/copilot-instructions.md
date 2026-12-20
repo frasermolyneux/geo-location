@@ -1,11 +1,11 @@
 # Copilot Instructions
 
-GeoLocation is a mixed .NET service and package repository: a .NET 9 API and MVC web application, three multi-targeted client/contract packages, integration tests, and Terraform-managed Azure infrastructure.
+GeoLocation is a mixed .NET service and package repository: a .NET 11 API and MVC web application, three multi-targeted client/contract packages, integration tests, and Terraform-managed Azure infrastructure.
 
 ## Runtime and layout
 
-- SDK: `10.0.301` from `global.json`.
-- Applications and tests target `net9.0`; published packages target `net9.0` and `net10.0`.
+- SDK: `11.0.101` from `global.json`.
+- Applications and tests target `net11.0`; published packages target `net10.0` and `net11.0`.
 - Solution: `src/MX.GeoLocation.slnx`.
 - API: `src/MX.GeoLocation.Api.V1`; web: `src/MX.GeoLocation.Web`.
 - Published contracts: `MX.GeoLocation.Abstractions.V1`, `MX.GeoLocation.Api.Client.V1`, and `MX.GeoLocation.Api.Client.Testing`.

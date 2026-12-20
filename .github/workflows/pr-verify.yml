@@ -29,8 +29,8 @@ jobs:
           test-results-artifact-name: "test-results-MX.GeoLocation.Api.V1"
           secondary-test-results-artifact-names: "test-results-MX.GeoLocation.Web"
           dotnet-version: |
-            9.0.x
             10.0.x
+            11.0.x
           src-folder: "src"
           format-target: "MX.GeoLocation.slnx"
 
@@ -50,6 +50,7 @@ jobs:
           test-reporting: "true"
           test-project: "MX.GeoLocation.Web.IntegrationTests"
           src-folder: "src"
+          target-framework: "net11.0"
 
     outputs:
       test_report: ${{ steps.api-ci.outputs.test-report }}
