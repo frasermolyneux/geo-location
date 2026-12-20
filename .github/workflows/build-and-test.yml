@@ -46,6 +46,7 @@ jobs:
           test-reporting: "true"
           test-project: "MX.GeoLocation.Web.IntegrationTests"
           src-folder: "src"
+          target-framework: "net11.0"
 
   terraform-plan-dev:
     needs: detect-changes

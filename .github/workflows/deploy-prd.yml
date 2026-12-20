@@ -91,6 +91,7 @@ jobs:
           test-reporting: "true"
           test-project: "MX.GeoLocation.Web.IntegrationTests"
           src-folder: "src"
+          target-framework: "net11.0"
 
     outputs:
       build_version: ${{ steps.api-ci.outputs.build_version }}
