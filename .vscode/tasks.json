@@ -156,7 +156,7 @@
             "command": "pwsh",
             "type": "process",
             "args": [
-                "${workspaceFolder}/src/MX.GeoLocation.Web.IntegrationTests/bin/Debug/net9.0/playwright.ps1",
+                "${workspaceFolder}/src/MX.GeoLocation.Web.IntegrationTests/bin/Debug/net11.0/playwright.ps1",
                 "install",
                 "chromium"
             ],

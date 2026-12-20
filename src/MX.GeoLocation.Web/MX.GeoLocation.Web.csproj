@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-	<TargetFramework>net9.0</TargetFramework>
+	<TargetFramework>net11.0</TargetFramework>
 	<RootNamespace>MX.GeoLocation.Web</RootNamespace>
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
@@ -56,13 +56,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.23.0" />
     <PackageReference Include="Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel" Version="2.23.0" />
-    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
     <PackageReference Include="MX.Api.Web.Extensions" Version="2.3.104" />
-    <PackageReference Include="MX.Observability.ApplicationInsights.AspNetCore" Version="1.1.50" />
+    <PackageReference Include="MX.Observability.ApplicationInsights.AspNetCore" Version="2.0.1" />
   </ItemGroup>
 
   <ItemGroup>

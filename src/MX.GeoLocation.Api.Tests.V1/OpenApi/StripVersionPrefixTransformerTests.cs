@@ -1,4 +1,4 @@
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using MX.GeoLocation.LookupWebApi.OpenApi;
 
 namespace MX.GeoLocation.Api.Tests.V1.OpenApi;
@@ -74,9 +74,9 @@ public class StripVersionPrefixTransformerTests
     {
         var pathItem = new OpenApiPathItem
         {
-            Operations = new Dictionary<OperationType, OpenApiOperation>
+            Operations = new Dictionary<HttpMethod, OpenApiOperation>
             {
-                [OperationType.Get] = new OpenApiOperation { Summary = "Test operation" }
+                [HttpMethod.Get] = new OpenApiOperation { Summary = "Test operation" }
             }
         };
         var document = new OpenApiDocument
@@ -87,7 +87,9 @@ public class StripVersionPrefixTransformerTests
         await _transformer.TransformAsync(document, null!, CancellationToken.None);
 
         var resultItem = document.Paths["/lookup"];
-        Assert.Equal("Test operation", resultItem.Operations[OperationType.Get].Summary);
+        var operations = resultItem.Operations;
+        Assert.NotNull(operations);
+        Assert.Equal("Test operation", operations[HttpMethod.Get].Summary);
     }
 
     private static OpenApiDocument CreateDocumentWithPaths(params string[] paths)

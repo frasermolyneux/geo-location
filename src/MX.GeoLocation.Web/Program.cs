@@ -103,6 +103,3 @@ app.MapHealthChecks("/api/health/ready").AllowAnonymous();
 app.MapInfoEndpoint();
 
 app.Run();
-
-// Make Program accessible for WebApplicationFactory in integration tests
-public partial class Program { }
