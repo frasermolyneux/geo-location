@@ -2,6 +2,8 @@
 
 .NET 11 GeoLocation service with an Entra-protected API, MVC web application, published API client packages targeting .NET 10 and .NET 11, integration tests, and Azure infrastructure in Terraform.
 
+Follow the shared [delivery workflow](https://github.com/frasermolyneux/.github/blob/main/docs/delivery-workflow.md). Repository-specific constraints are listed below.
+
 ## Locations
 
 - Solution: `src/MX.GeoLocation.slnx`
@@ -30,6 +32,8 @@ terraform -chdir=terraform fmt -check -recursive
 - Package identities, target frameworks, and NBGV behavior in `version.json` are release boundaries.
 - Commit each root's `.terraform-version` and `.terraform.lock.hcl`. Select the exact root CLI pin before invoking Terraform; normal initialization uses `-lockfile=readonly`. Regenerate provider selections only in a reviewed dependency-update PR; never commit state, plans, or `.terraform/`.
 - Do not publish packages, deploy applications, apply Terraform, or run state-backed plans during validation.
+- Preserve the [PR verification event matrix](README.md#pr-verification). Only PR Verify source events may publish `build-and-test`. PR Controls calls PR Verify only for a verified `run-prd-plan` or eligible `deploy-dev` addition on an open, non-draft, same-repository PR. The `run-prd-plan` verifier is checkout-free with job-only `actions: read` and must not rebuild, report or deploy. Keep `deploy-dev` artifacts in the same run, pass only required named secrets rather than `inherit`, and use `queue: max` without cancellation for stateful PR jobs.
+- Development is ephemeral: check the latest scheduled teardown and subsequent deployments before treating absence as a fault. Scheduled Production maintenance skips Development.
 
 ## Documentation
 

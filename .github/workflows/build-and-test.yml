@@ -26,6 +26,8 @@ jobs:
             terraform:terraform/**
 
   build-and-test:
+    # Only PR Verify source validation may publish the required build-and-test check.
+    name: Branch build and test
     needs: detect-changes
     if: needs.detect-changes.outputs.src == 'true'
     permissions:
