@@ -2,7 +2,7 @@
 
 This document describes how API versioning, path routing, OpenAPI spec generation, APIM integration, and deployment version verification work together in the GeoLocation service.
 
-## Backend (ASP.NET Core 9)
+## Backend (ASP.NET Core 11)
 
 The API uses `Asp.Versioning` with URL segment versioning:
 
