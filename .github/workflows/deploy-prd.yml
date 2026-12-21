@@ -54,6 +54,8 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
   build-and-test:
+    # Only PR Verify source validation may publish the required build-and-test check.
+    name: Deployment build and test
     needs:
       - detect-changes
       - terraform-state-check-dev
