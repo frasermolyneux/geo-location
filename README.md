@@ -46,6 +46,10 @@ Source events run [PR Verify](.github/workflows/pr-verify.yml). Label additions 
 
 The verifier waits up to 15 minutes for missing or pending source validation. A timeout, unsuccessful build or different tested merge blocks the plan; an older success cannot substitute. If the request timed out, remove and re-add `run-prd-plan` after the current build succeeds. Do not push an empty commit to request a plan.
 
+To retry a label-requested Production plan, **re-run all PR Controls jobs**. GitHub [retains outputs from jobs that did not rerun](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs), so the plan rejects missing verification or verification from an earlier attempt.
+
+After entering the Production slot, both source and label runs recheck the live PR before checkout or cloud authentication. The PR must still be open, non-draft and labelled `run-prd-plan`, with the same head and tested merge. Removing the label starts no run but blocks a waiting plan. If GitHub cannot confirm the request, the plan fails.
+
 A newer source build can cancel an older source build, not a label build or an active Terraform or deployment job. PR Verify queues its stateful jobs in the existing Development and Production groups with `queue: max`. Scheduled, manual and push workflows retain their existing queue policies.
 
 Development is ephemeral. [Destroy Development](.github/workflows/destroy-development.yml) is scheduled daily at 23:25 UTC. A plan does not restore it, and scheduled [Deploy Prd](.github/workflows/deploy-prd.yml) maintenance skips Development. Use [Deploy Dev](.github/workflows/deploy-dev.yml) for an intentional manual deployment.
