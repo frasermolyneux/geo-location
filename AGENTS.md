@@ -33,6 +33,7 @@ terraform -chdir=terraform fmt -check -recursive
 - Commit each root's `.terraform-version` and `.terraform.lock.hcl`. Select the exact root CLI pin before invoking Terraform; normal initialization uses `-lockfile=readonly`. Regenerate provider selections only in a reviewed dependency-update PR; never commit state, plans, or `.terraform/`.
 - Do not publish packages, deploy applications, apply Terraform, or run state-backed plans during validation.
 - Preserve the [PR verification event matrix](README.md#pr-verification). Only PR Verify source events may publish `build-and-test`. PR Controls calls PR Verify only for a verified `run-prd-plan` or eligible `deploy-dev` addition on an open, non-draft, same-repository PR. The `run-prd-plan` verifier is checkout-free with job-only `actions: read` and must not rebuild, report or deploy. Keep `deploy-dev` artifacts in the same run, pass only required named secrets rather than `inherit`, and use `queue: max` without cancellation for stateful PR jobs.
+- Require verification from the current PR Controls attempt for label-requested Production plans (re-run all jobs to retry). In the Production slot, both source and label runs must confirm the live PR is open, non-draft and still labelled `run-prd-plan` for the same head and tested merge before checkout or cloud authentication.
 - Development is ephemeral: check the latest scheduled teardown and subsequent deployments before treating absence as a fault. Scheduled Production maintenance skips Development.
 
 ## Documentation
