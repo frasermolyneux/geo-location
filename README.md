@@ -28,6 +28,8 @@ GeoLocation is a .NET 11 workload that fronts MaxMind lookups with an Entra-prot
 
 Both versions enforce the `LookupApiUser` Entra role. An MVC web front end calls the API using API-key and Entra authentication, handles Cloudflare/X-Forwarded-For headers, and stores the user’s last lookup in session. The API serves its OpenAPI specs at runtime at `/openapi/v1.0.json` and `/openapi/v1.1.json`, and infrastructure is managed by Terraform under `terraform/`. Build versioning uses Nerdbank.GitVersioning.
 
+The web app publishes a production sitemap at `/sitemap.xml`, linked from `/robots.txt`. Public landing pages use `www.geo-location.net` canonical URLs; address-specific lookup results request `noindex` without blocking crawlers from reading that directive. Non-production HTML requests `noindex` and does not advertise the production sitemap. These directives are not access controls.
+
 The applications and tests target .NET 11. Published client and contract packages target .NET 10 and .NET 11; the package version line moves to 2.0 because .NET 9 assets are removed.
 
 When provisioned, Development runs both applications on the workload-owned Linux B1 plan `asp-geo-location-dev-swedencentral-default`. Production keeps both applications on platform-hosting's shared `app_service_plans["default"]` plan.
