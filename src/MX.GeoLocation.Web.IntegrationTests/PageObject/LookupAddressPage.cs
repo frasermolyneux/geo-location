@@ -24,7 +24,7 @@ public class LookupAddressPage : IPageObject
         {
             // Check if we're on the lookup address page using title or page content
             var title = await page.TitleAsync();
-            return title?.Contains("Lookup Address") ?? false;
+            return title?.Contains("IP Address Lookup") ?? false;
         }
         catch
         {

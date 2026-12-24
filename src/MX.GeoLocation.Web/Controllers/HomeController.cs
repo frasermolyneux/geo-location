@@ -62,6 +62,37 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpGet("/robots.txt")]
+    public IActionResult Robots()
+    {
+        var sitemap = webHostEnvironment.IsProduction()
+            ? "\nSitemap: https://www.geo-location.net/sitemap.xml\n"
+            : "";
+        return Content($"User-agent: *\nAllow: /\n{sitemap}", "text/plain");
+    }
+
+    [HttpGet("/sitemap.xml")]
+    public IActionResult Sitemap()
+    {
+        if (!webHostEnvironment.IsProduction())
+        {
+            return NotFound();
+        }
+
+        const string sitemap = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+              <url><loc>https://www.geo-location.net/</loc></url>
+              <url><loc>https://www.geo-location.net/Home/LookupAddress</loc></url>
+              <url><loc>https://www.geo-location.net/Home/IntelligenceLookup</loc></url>
+              <url><loc>https://www.geo-location.net/Home/BatchLookup</loc></url>
+              <url><loc>https://www.geo-location.net/Home/Privacy</loc></url>
+              <url><loc>https://www.geo-location.net/Home/RemoveData</loc></url>
+            </urlset>
+            """;
+        return Content(sitemap, "application/xml");
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error(string? message)
     {
@@ -73,6 +104,11 @@ public class HomeController : Controller
     [HttpGet]
     public async Task<IActionResult> LookupAddress(string id, CancellationToken cancellationToken)
     {
+        if (!string.IsNullOrWhiteSpace(id))
+        {
+            ViewData["NoIndex"] = true;
+        }
+
         if (!ModelState.IsValid)
         {
             return View(new LookupAddressViewModel());
@@ -91,6 +127,8 @@ public class HomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> LookupAddress(LookupAddressViewModel model, CancellationToken cancellationToken)
     {
+        ViewData["NoIndex"] = true;
+
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -144,6 +182,8 @@ public class HomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> IntelligenceLookup(IntelligenceLookupViewModel model, CancellationToken cancellationToken)
     {
+        ViewData["NoIndex"] = true;
+
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -201,6 +241,8 @@ public class HomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> BatchLookup(BatchLookupViewModel model, CancellationToken cancellationToken)
     {
+        ViewData["NoIndex"] = true;
+
         if (model.AddressData is not null)
         {
             httpContextAccessor.HttpContext?.Session.SetString(BatchLookupSessionKey, model.AddressData);
@@ -270,6 +312,8 @@ public class HomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> RemoveData(RemoveMyDataViewModel model, CancellationToken cancellationToken)
     {
+        ViewData["NoIndex"] = true;
+
         if (!ModelState.IsValid)
         {
             return View(model);

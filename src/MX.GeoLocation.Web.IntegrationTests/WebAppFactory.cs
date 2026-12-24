@@ -20,12 +20,14 @@ namespace MX.GeoLocation.Web.IntegrationTests;
 public class WebAppFactory : IAsyncDisposable
 {
     private WebApplication? _app;
+    private readonly string _environmentName;
 
     public string BaseUrl { get; private set; } = string.Empty;
     public FakeGeoLocationApiClient FakeApiClient { get; } = new();
 
-    public WebAppFactory()
+    public WebAppFactory(string environmentName = "Development")
     {
+        _environmentName = environmentName;
         ConfigureFakeApiClient();
     }
 
@@ -36,7 +38,7 @@ public class WebAppFactory : IAsyncDisposable
 
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
-            EnvironmentName = "Development",
+            EnvironmentName = _environmentName,
             ContentRootPath = webProjectDir,
             WebRootPath = Path.Combine(webProjectDir, "wwwroot")
         });

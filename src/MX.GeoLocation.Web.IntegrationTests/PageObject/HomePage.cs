@@ -25,7 +25,7 @@ public class HomePage : IPageObject
         {
             // Check the page title instead of looking for a pageTitle element
             var title = await page.TitleAsync();
-            return title?.Contains("Home Page") ?? false;
+            return title?.Contains("IP Geolocation and Location Lookup") ?? false;
         }
         catch
         {
