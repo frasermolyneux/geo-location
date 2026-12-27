@@ -6,6 +6,8 @@
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
 	<UserSecretsId>940efaf5-e045-4699-a635-3ce88dce9fc2</UserSecretsId>
+	<!-- Asp.Versioning.OpenApi currently requires Microsoft.OpenApi 2.x, incompatible with ASP.NET Core 11's OpenAPI 3.x. -->
+	<NoWarn>$(NoWarn);AV0029</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
