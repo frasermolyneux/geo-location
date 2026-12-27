@@ -6,6 +6,8 @@
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
 	<UserSecretsId>940efaf5-e045-4699-a635-3ce88dce9fc2</UserSecretsId>
+	<!-- Asp.Versioning.OpenApi currently requires Microsoft.OpenApi 2.x, incompatible with ASP.NET Core 11's OpenAPI 3.x. -->
+	<NoWarn>$(NoWarn);AV0029</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,10 +22,10 @@
 	<PackageReference Include="MX.Api.Web.Extensions" Version="3.0.2" />
 	<PackageReference Include="MX.Observability.ApplicationInsights.AspNetCore" Version="2.0.1" />
 	<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-	<PackageReference Include="Asp.Versioning.Mvc" Version="8.1.1" />
-	<PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.1" />
+	<PackageReference Include="Asp.Versioning.Mvc" Version="10.2.1" />
+	<PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
 	<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
-	<PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
+	<PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
   </ItemGroup>
 
   <ItemGroup>

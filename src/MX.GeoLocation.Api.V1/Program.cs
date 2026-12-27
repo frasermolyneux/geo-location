@@ -57,7 +57,9 @@ builder.Services.AddControllersWithViews().AddJsonOptions(options =>
 // Configure API versioning
 builder.Services.AddApiVersioning(options =>
 {
+#pragma warning disable AV0011 // Keep the default API version explicit.
     options.DefaultApiVersion = new ApiVersion(1, 0);
+#pragma warning restore AV0011
     options.AssumeDefaultVersionWhenUnspecified = true;
     options.ReportApiVersions = true;
     // Configure URL path versioning
@@ -140,7 +142,9 @@ builder.Services.AddHealthChecks()
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+#pragma warning disable AV0030 // Documents are mapped by the explicit version names above.
 app.MapOpenApi();
+#pragma warning restore AV0030
 app.MapScalarApiReference();
 
 app.UseHttpsRedirection();
