@@ -19,7 +19,7 @@ jobs:
       terraform: ${{ steps.changes.outputs.terraform }}
     steps:
       - id: changes
-        uses: frasermolyneux/actions/detect-changes@f7720b1effb4faf1a242e9fb0a6e05914ab66407 # detect-changes/v3.1.0
+        uses: frasermolyneux/actions/detect-changes@8e7ca58b7821e01192ee4f23756c55e4ee057496 # detect-changes/v1.0.4
         with:
           filters: |
             src:src/**
@@ -34,7 +34,7 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: frasermolyneux/actions/dotnet-ci@2e47693dc3cf8a5d79b9d2bd699d64ac328a12f5 # dotnet-ci/v4.0.0
+      - uses: frasermolyneux/actions/dotnet-ci@2e47693dc3cf8a5d79b9d2bd699d64ac328a12f5 # dotnet-ci/v3.0.0
         with:
           test-reporting: "true"
           dotnet-version: |
@@ -43,7 +43,7 @@ jobs:
           src-folder: "src"
           format-target: "MX.GeoLocation.slnx"
 
-      - uses: frasermolyneux/actions/dotnet-playwright-tests@2e47693dc3cf8a5d79b9d2bd699d64ac328a12f5 # dotnet-playwright-tests/v4.0.0
+      - uses: frasermolyneux/actions/dotnet-playwright-tests@2e47693dc3cf8a5d79b9d2bd699d64ac328a12f5 # dotnet-playwright-tests/v2.0.0
         with:
           test-reporting: "true"
           test-project: "MX.GeoLocation.Web.IntegrationTests"
