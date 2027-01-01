@@ -50,6 +50,14 @@ api_consumers = [
   {
     workload      = "portal-server-events-prd"
     identity_name = "id-portal-server-events-prd"
+  },
+  {
+    workload      = "portal-server-agent-dev"
+    identity_name = "id-portal-server-agent-dev"
+  },
+  {
+    workload      = "portal-server-agent-prd"
+    identity_name = "id-portal-server-agent-prd"
   }
 ]
 
